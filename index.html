@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>와이잭 | YJACK</title>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+
+        <link rel="stylesheet" href="./css/style.css">
+        <link rel="stylesheet" href="./css/mediaquery.css">
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <!-- swiper -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.3/swiper-bundle.min.css"/>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.3/swiper-bundle.min.js"></script>
+    </head>        
+    <script>
+        $(document).ready(function(){
+
+            // alert($(".top_navi").offset().top);
+            // top_navi
+            $(".menu_tab").css("display","none");
+
+
+            $(window).scroll(function(){
+                var top_num = $(window).scrollTop();
+                if(top_num > 0){
+                    $(".top_navi").css("background","#fff");
+                }else if(top_num == 0){
+                    $(".top_navi").css("background","transparent");
+                    $(".manu_tab").slideUp(200);
+                    $(".inner_tab").css("border-top","none");
+                }
+            });
+            
+            $(".tab").mouseover(function(){
+                var drop = $(".tab").index(this);
+                $(".menu_tab").eq(drop).slideDown(200);
+                $(".menu_tab").css("display","none");
+                $(".inner_tab").css("border-top","0.5px solid #d1d1d177");
+            });
+            $(".menu_tab").mouseleave(function(){
+                $(".menu_tab").slideUp(200);
+                $(".inner_tab").css("border-top","none");
+            });
+            
+            // 메인 슬라이더
+            new Swiper('.main_swiper',{ 
+                effect : 'fade',
+                slidesPerView: 1, // 한 슬라이드에 보여줄 갯수
+                loop: true,
+                allowTouchMove : true,
+                centeredSlides: true,
+                speed: 500,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false // 쓸어 넘기거나 버튼 클릭 시 자동 슬라이드 정지.
+                },
+                navigation: {// 버튼 사용자 지정
+                    nextEl: '#main_next',
+                    prevEl: '#main_prev',
+                }
+            });
+
+            // New Arrivals 슬라이더
+            new Swiper('.new_swiper',{ 
+                slidesPerView: 5, // 한 슬라이드에 보여줄 갯수
+                slidesOffsetBefore: 0,
+                loop: false,
+                loopAdditionalSlides : 1, // 슬라이드 반복 시 마지막 슬라이드에서 다음 슬라이드가 보여지지 않는 현상 수정
+                allowTouchMove : true,
+                centeredSlides: false,
+                scrollbar: {
+                    el: '.swiper-scrollbar',
+                    hide: true,
+                    draggable: true,
+                    dragSize: 300
+                }
+            });
+
+            // 이미지 호버 시 아이콘 생성
+            var hover_idx = 0;
+            $(".icon_wrap").hide();
+            $(".new_item").mouseover(function(){
+                var img_hover_idx = $(".new_item").index(this);
+                hover_idx = img_hover_idx;
+                $(".icon_wrap").eq(hover_idx).fadeIn(300);
+            }).mouseleave(function(){
+                $(".icon_wrap").eq(hover_idx).fadeOut(100);
+            });
+
+
+            // Best of basics 슬라이더
+            new Swiper('.best_swiper',{ 
+                slidesPerView: 5, // 한 슬라이드에 보여줄 갯수
+                slidesOffsetBefore: 0,
+                loop: false,
+                loopAdditionalSlides : 1, // 슬라이드 반복 시 마지막 슬라이드에서 다음 슬라이드가 보여지지 않는 현상 수정
+                allowTouchMove : true,
+                centeredSlides: false,
+                scrollbar: {
+                    el: '.swiper-scrollbar',
+                    hide: true,
+                    draggable: true,
+                    dragSize: 300
+                }
+            });
+            
+            // sns 슬라이더
+            new Swiper('.sns_swiper',{ 
+                slidesPerView: 6, // 한 슬라이드에 보여줄 갯수
+                slidesOffsetBefore: 0,
+                loop: false,
+                loopAdditionalSlides : 1, // 슬라이드 반복 시 마지막 슬라이드에서 다음 슬라이드가 보여지지 않는 현상 수정
+                allowTouchMove : true,
+                centeredSlides: false,
+            });
+
+            // 하단 고객센터 열기 버튼
+            $(".ft_open").toggle(
+                function () {
+                    $(".open_img").attr("src", $(".open_img").attr("src").replace("down", "up")); 
+                    $(".top_inner").slideDown(500);
+                },
+                function () {
+                    $(".top_inner").slideUp(500);
+                }
+            );
+
+            // 하단 fixed 버튼
+            $(".fix_btn").toggle(
+                function () {
+                    $(".fixBtn").animate({
+                        rotate: "45deg",
+                    });
+                    $(".kktBtn").animate({
+                        top: "-65px",
+                    });
+                },
+                function () {
+                    $(".fixBtn").animate({
+                        rotate: "0deg",
+                    });
+                    $(".kktBtn").animate({
+                        top: "0px",
+                    });
+                }
+            );
+            
+        });
+    </script>
+
+    <body style="overflow-x:hidden">
+
+        <!-- pc -->
+        <div class="top_navi">
+            <div class="navi_left">
+                <div class="menu">
+                    <ul>
+                        <li class="tab"><a>WOMEN</a></li>
+                        <li class="tab"><a>MEN</a></li>
+                        <li class="tab"><a>ABOUT</a></li>
+                        <li class="tab"><a>COMMUNITY</a></li>
+                        <li class="tab"><a>COLLECTION</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="logo">
+                <a><img src="./img/logo/logo.png" alt=""></a>
+            </div>
+
+            <div class="navi_right">
+                <li><a>LOGIN</a></li>
+                <li><a>JOIN</a></li>
+                <li><a>CART(0)</a></li>
+                <li><a>SEARCH</a></li>
+            </div>
+
+            <!-- 드롭메뉴 -->
+            <div class="inner_tab">
+                <div class="women menu_tab">
+                    <ul class="list">
+                        <li><a>전체</a></li>
+                        <li><a>신상품</a></li>
+                        <li><a>베스트</a></li>
+                        <li><a>티셔츠</a>
+                            <ul class="sub_tab first">
+                                <li><a>전체</a></li>
+                                <li><a>반소매</a></li>
+                                <li><a>긴소매</a></li>
+                                <li><a>민소매</a></li>
+                            </ul>
+                        </li>
+                        <li><a>스웨트</a></li>
+                        <li><a>팬츠</a>
+                            <ul class="sub_tab second">
+                                <li><a>전체</a></li>
+                                <li><a>롱팬츠</a></li>
+                                <li><a>쇼츠</a></li>
+                            </ul>
+                        </li>
+                        <li><a>드레스</a></li>
+                        <li><a>아웃웨어</a></li>
+                        <li><a>라운지</a></li>
+                    </ul>
+                </div>
+        
+                <div class="men menu_tab">
+                    <ul class="list">
+                        <li><a>전체</a></li>
+                        <li><a>신상품</a></li>
+                        <li><a>베스트</a></li>
+                        <li><a>티셔츠</a>
+                            <ul class="sub_tab first">
+                                <li><a>전체</a></li>
+                                <li><a>반소매</a></li>
+                                <li><a>긴소매</a></li>
+                                <li><a>민소매</a></li>
+                            </ul>
+                        </li>
+                        <li><a>스웨트</a></li>
+                        <li><a>팬츠</a>
+                            <ul class="sub_tab second">
+                                <li><a>전체</a></li>
+                                <li><a>롱팬츠</a></li>
+                                <li><a>쇼츠</a></li>
+                            </ul>
+                        </li>
+                        <li><a>드레스</a></li>
+                        <li><a>아웃웨어</a></li>
+                        <li><a>라운지</a></li>
+                    </ul>
+                </div>
+        
+                <div class="about menu_tab">
+                    <ul class="list list_q">
+                        <li><a>와이잭</a></li>
+                        <li><a>엑스피나코튼</a></li>
+                        <li><a>에코 캠페인</a></li>
+                    </ul>
+                </div>
+        
+                <div class="community menu_tab">
+                    <ul class="list list_q">
+                        <li><a>리뷰</a></li>
+                        <li><a>멤버쉽 혜택</a></li>
+                        <li><a>공지사항</a></li>
+                        <li><a>이벤트</a></li>
+                    </ul>
+                </div>
+        
+                <div class="collection menu_tab">
+                    <ul class="list list_q">
+                        <li><a>SIGNATURE</a></li>
+                        <li><a>FRENCH TERRY</a></li>
+                        <li><a>LOUNGE</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- mo -->
+        <div class="mo_top_navi" style="display: none;">
+            <div class="mo_navi_left">
+                <div class="menu">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+
+            <div class="mo_logo">
+                <img src="./img/logo/logo.png" alt="">
+            </div>
+
+            <div class="mo_navi_right">
+                <img src="./img/logo/icon_wish_black.png" alt="" id="icon_wish">
+                <img src="./img/logo/mh_search.png" alt="" id="icon_wish">
+                <img src="./img/logo/icon_preview_black.png" alt="" id="icon_preview" >
+            </div>
+        </div>
+
+
+        <div class="SC01 main_swiper">
+            <div class="main_container swiper-wrapper">
+                <div class="swiper-slide"><img src="./img/main01.jpg" width="100%"></div>
+                <div class="swiper-slide"><img src="./img/main02.jpg" width="100%"></div>
+                <div class="swiper-slide"><img src="./img/main03.jpg" width="100%"></div>
+            </div>
+            <!-- 메인 버튼 -->
+            <div class="main_btn">
+                <div class="mainBtn" id="main_prev"><img src="./img/logo/prev.png"></div>
+                <div class="mainBtn" id="main_next"><img src="./img/logo/next.png"></div>
+            </div>
+        </div>
+
+        <!-- New Arrivals -->
+        <div class="section SC02">
+            <div class="title">
+                <h3 class="jost">New Arrivals</h3>
+            </div>
+            <div class="new_swiper">
+                <div class="item_wrap swiper-wrapper">
+                    <div class="swiper-slide">
+                        
+                        <div class="new_item">
+
+                            <div class="new_item_img">
+                                <a><img src="./img/NewArrivals/01.jpg" alt=""></a>
+                                <!-- 호버시 아이콘 -->
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>브이넥 클래식핏 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+
+                            <div class="new_item_price">
+                                <a id="price">47,000원</a>
+                            </div>
+                            
+                            <div class="new_item_noti">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/02.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>스쿱넥 클래식핏 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">47,000원</a>
+                            </div>
+                            <div class="new_item_noti">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/03.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>립 U넥 슬림핏 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">43,000원</a>
+                            </div>
+                            <div class="new_item_noti">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/04.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>인터락 부츠컷 스웻팬츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">62,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/05.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>인터락 루즈핏 하프집업 스웻셔츠 (MEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">74,000원</a>
+                            </div>
+                            <div class="new_item_noti">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/06.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>인터락 테이퍼드 핏 원턱 스웻팬츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">69,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/07.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>인터락 루즈핏 핀턱 조거 스웻펜츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">87,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/08.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>인터락 루즈핏 하프집업 스웻셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">65,000원</a>
+                            </div>
+                            <div class="new_item_noti">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/09.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>인터락 루즈핏 핀턱 조거 스웻펜츠 (MEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">98,000원</a>
+                            </div>
+                            <div class="new_item_noti">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/10.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>인터락 스트레이핏 스웻펜츠 (MEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">71,000원</a>
+                            </div>
+                            <div class="new_item_noti">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/11.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>모어텐션 드레이프 모크넥 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">39,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/12.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>모어넥 루즈 & 릴렉스 핏 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">45,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/13.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>모어텐션 슬림핏 롤넥 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">38,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/14.png" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>브이넥 클래식 & 베이직 핏 반소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">35,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/15.png" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>시그니처 클래식 & 베이직 핏 반소매 티셭츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">32,000원</a>
+                            </div>
+                            <div class="new_item_noti">
+                                <img src="./img/logo/best.png" alt="" style="margin-right: 5px;">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/NewArrivals/16.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>모어텐션 슬림핏 U넥 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">38,000원</a>
+                            </div>
+                            <div class="new_item_noti">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-scrollbar"></div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- 중간 배너 1 -->
+        <div class="section SC03">
+            <div class="banner_wrap">
+                <img src="./img/banner01.jpg" alt="">
+            </div>
+        </div>
+
+        <!-- Best Of Basics -->
+        <div class="section SC04">
+            <div class="title">
+                <h3 class="jost">Best of basics</h3>
+            </div>
+            <div class="best_swiper">
+                <div class="item_wrap swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/01.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>모어텐션 드레이프 모크넥 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">39,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/02.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>모어텐션 슬림핏 롤넥 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">38,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/03.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>양면 기모 클래식 핏 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">53,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/04.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>양면 기모 클래식 & 베이직 핏 반소매 티셔츠 (MEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">54,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/05.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>양면 기모 클래식 & 베이직 핏 반소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">44,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/06.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>시그니처 루즈 & 릴렉스 핏 긴소매 티셔츠 (MEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">44,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/07.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>양면 기모 클래식 핏 긴소매 티셔츠 (MEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">62,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/08.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>모크넥 루즈&릴렉스 핏 반소매 티셔츠 (MEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">44,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/09.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>바인딩 루즈핏 긴소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">43,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/10.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>모크넥 루즈&릴렉스 핏 반소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">41,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/11.png" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>시그니처 클래식 & 베이직 핏 반소매 티셔츠 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">32,000원</a>
+                            </div>
+                            <div class="new_item_noti">
+                                <img src="./img/logo/best.png" alt="" style="margin-right: 5px;">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/12.png" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>시그니처 클래식 & 베이직 핏 반소매 티셔츠 (MEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">39,000원</a>
+                            </div>
+                            <div class="new_item_noti">
+                                <img src="./img/logo/new.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/13.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>프렌치테리 에센셜 후디 집업 재킷 (WOMEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">129,000원</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="new_item">
+                            <div class="new_item_img">
+                                <img src="./img/BestOfBasics/14.jpg" alt="">
+                                <div class="icon_wrap">
+                                    <div class="new_item_icon" style="border-right: solid 1px #fff;">
+                                        <img src="./img/logo/icon_preview.png" alt="" id="icon_preview" >
+                                    </div>
+                                    <div class="new_item_icon">
+                                        <img src="./img/logo/icon_wish.png" alt="" id="icon_wish">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="new_item_name">
+                                <span>프렌치테리 에센셜 오버핏 스웻셔츠 (MEN)</span>
+                            </div>
+                            <div class="new_item_price">
+                                <a id="price">115,000원</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-scrollbar"></div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- 중간 배너 2 -->
+        <div class="section SC05">
+            <div class="banner_wrap">
+                <div class="banner right_img">
+                    <div class="img_wrap">
+                        <img src="./img/banner02.png" alt="">
+                    </div>
+                    <div class="txt_wrap">
+                        <div class="name">About Yjack</div>
+                        <div class="sub_tit">베이직하고 편안한 옷을 만드는 와이잭</div>
+                    </div>
+                    
+                </div>
+                <div class="banner left_img">
+                    <div class="img_wrap">
+                        <img src="./img/banner03.png" alt="">
+                    </div>
+                    <div class="txt_wrap">
+                        <div class="name">Eco campaign</div>
+                        <div class="sub_tit">환경을 보호하고 지구 생명까지 생각하는 옷</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- instagram -->
+        <div class="section SC06">
+            <div class="title">
+                <h3 class="jost">Instagram</h3>
+            </div>
+            <div class="sns_swiper">
+                <div class="swiper-wrapper">
+                    <div class="sns_wrap swiper-slide">
+                        <img src="./img/Instagram/01.jpg" alt="">
+                    </div>
+
+                    <div class="sns_wrap swiper-slide">
+                        <img src="./img/Instagram/02.jpg" alt="">
+                    </div>
+
+                    <div class="sns_wrap swiper-slide">
+                        <img src="./img/Instagram/03.jpg" alt="">
+                    </div>
+
+                    <div class="sns_wrap swiper-slide">
+                        <img src="./img/Instagram/04.jpg" alt="">
+                    </div>
+
+                    <div class="sns_wrap swiper-slide">
+                        <img src="./img/Instagram/05.jpg" alt="">
+                    </div>
+
+                    <div class="sns_wrap swiper-slide">
+                        <img src="./img/Instagram/06.jpg" alt="">
+                    </div>
+
+                    <div class="sns_wrap swiper-slide">
+                        <img src="./img/Instagram/07.jpg" alt="">
+                    </div>
+
+                    <div class="sns_wrap swiper-slide">
+                        <img src="./img/Instagram/08.jpg" alt="">
+                    </div>
+
+                    <div class="sns_wrap swiper-slide">
+                        <img src="./img/Instagram/09.jpg" alt="">
+                    </div>
+
+                    <div class="sns_wrap swiper-slide">
+                        <img src="./img/Instagram/10.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 하단 띠배너 -->
+        <div class="section SC07">
+            <div class="banner_wrap">
+                <img src="./img/ft_banner.png" alt="">
+            </div>
+            
+        
+        </div>
+
+        <!-- footer -->
+        <div class="SC08">
+            <div class="fotter">
+
+                <div class="ft_txtbox">
+
+                    <div class="ft_top">
+                        <a style="text-align: center;" class="ft_open">
+                            <span>고객센터</span>
+                            <img src="./img/logo/arrow-down.png" alt="" class="open_img">
+                        </a>
+                        <div class="top_inner" style="display: none;">
+                            <p>전화문의: 02-542-0729</p>
+                            <p>월-금 AM 10:00 - PM 17:30 ( 토/일/공휴일 휴무 )</p>
+                        </div>
+                        <div class="top_info">
+                            <div>회사소개</div>
+                            <div>개인정보처리방침</div>
+                            <div>이용약관</div>
+                            <div>[사업자정보확인]</div>
+                        </div>
+                    </div>
+
+                    <div class="ft_bottom">
+                        <div class="bottom_info" id="info1">
+                            <div>
+                                <strong>대표</strong>
+                                오창록
+                            </div>
+                            <div>
+                                <strong>이메일</strong>
+                                ceo@goldnsnow.com
+                            </div>
+                            <div>
+                                <strong>제휴문의</strong>
+                                contact@yjack.co.kr
+                            </div>
+                            <div>
+                                <strong>주소</strong>
+                                5F,6F,7F, 541, DOGOK-RO, GANGNAM-GU, SEOUL, KOREA (06096)
+                            </div>
+                        </div>
+                        <div class="bottom_info" id="info2">
+                            <div>
+                                <strong>통신판매신고</strong>
+                                2019-서울강남-05013
+                            </div>
+                            <div>
+                                <strong>사업자번호</strong>
+                                468-87-01322 
+                            </div>
+                            <div>
+                                <strong>상호명</strong>
+                                (주)골드앤스노우 월드와이드
+                            </div>
+                            <div>
+                                <strong>계좌정보</strong>
+                                KB국민은행 45413701010755 와이잭코리아(주)
+                            </div>
+                        </div>
+                        <div class="mf_copy">© 주식회사 YJACK KOREA INC.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 하단 fixed 버튼 -->
+        <div class="fix_btn">
+            <!-- <ul class="kktBtn">
+                <li>
+                    <img src="./img/logo/kakao_icon.png" alt="" class="kktBtn">
+                </li>
+            </ul> -->
+            <!-- <img src="./img/logo/kakao_icon.png" alt="" class="kktBtn"> -->
+            <img src="./img/logo/mf_quick.png" alt="" class="fixBtn" >
+            <img src="./img/logo/kakao_icon.png" alt="" class="kktBtn">
+            
+        </div>
+    </body>
+</html>

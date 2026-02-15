@@ -1,0 +1,9 @@
+@media (max-width: 1200px) {
+  .top_navi, .SC08{
+    display: none;
+  }
+  .mo_top_navi{
+    display: flex !important;
+  }
+
+}
